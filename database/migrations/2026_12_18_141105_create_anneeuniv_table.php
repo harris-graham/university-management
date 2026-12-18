@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('anneeuniv', function (Blueprint $table) {
+        Schema::create('anneeuniv', function (Blueprint $table): void {
             $table->string('AnneeUniv', 9)->primary();
         });
     }

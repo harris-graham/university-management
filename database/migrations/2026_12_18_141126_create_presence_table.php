@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('presence', function (Blueprint $table) {
+        Schema::create('presence', function (Blueprint $table): void {
             $table->integer('IdPresence', true);
             $table->integer('NumEtu');
             $table->integer('IdSeance');

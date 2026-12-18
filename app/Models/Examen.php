@@ -42,7 +42,7 @@ class Examen extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeForClasse(Builder $query, string $codeNiveau, string $codeMention): Builder
+    protected function scopeForClasse(Builder $query, string $codeNiveau, string $codeMention): Builder
     {
         return $query->where('CodeNiveau', $codeNiveau)->where('CodeMention', $codeMention);
     }

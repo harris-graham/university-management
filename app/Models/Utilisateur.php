@@ -4,16 +4,27 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Domain\Identity\Enums\Role;
 use Database\Factories\UtilisateurFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-#[Fillable(['NomCGU', 'MdpCGU', 'RoleUGU', 'AbrRole', 'Email'])]
+/**
+ * @property int $IdUGU
+ * @property string $NomCGU
+ * @property string $MdpCGU
+ * @property string $RoleUGU
+ * @property string $AbrRole
+ * @property string|null $Email
+ * @property string|null $CodeMention
+ */
+#[Fillable(['NomCGU', 'MdpCGU', 'RoleUGU', 'AbrRole', 'Email', 'CodeMention'])]
 #[Hidden(['MdpCGU'])]
-class Utilisateur extends Model
+class Utilisateur extends Authenticatable
 {
     /** @use HasFactory<UtilisateurFactory> */
     use HasFactory;
@@ -26,14 +37,39 @@ class Utilisateur extends Model
 
     protected $primaryKey = 'IdUGU';
 
-    /**
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    public function getAuthPasswordName(): string
     {
-        return [
-            'DateCreation' => 'datetime',
-        ];
+        return 'MdpCGU';
+    }
+
+    /**
+     * Remember-me is not supported: the legacy table has no token column.
+     */
+    public function getRememberTokenName(): string
+    {
+        return '';
+    }
+
+    public function role(): Role
+    {
+        return Role::from($this->AbrRole);
+    }
+
+    /**
+     * A user without a mention (Scolarité, Secrétaire) reaches every mention;
+     * a scoped user (Responsable de mention) only their own.
+     */
+    public function managesMention(?string $codeMention): bool
+    {
+        return $this->CodeMention === null || $this->CodeMention === $codeMention;
+    }
+
+    /**
+     * @return BelongsTo<Mention, $this>
+     */
+    public function mention(): BelongsTo
+    {
+        return $this->belongsTo(Mention::class, 'CodeMention', 'CodeMention');
     }
 
     /**
@@ -50,5 +86,13 @@ class Utilisateur extends Model
     public function auditLogs(): HasMany
     {
         return $this->hasMany(AuditLog::class, 'IdUGU', 'IdUGU');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'DateCreation' => 'datetime',
+            'MdpCGU' => 'hashed',
+        ];
     }
 }

@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('matiere', function (Blueprint $table) {
+        Schema::create('matiere', function (Blueprint $table): void {
             $table->string('CodeMatiere', 10)->primary();
             $table->string('NomMatiere', 100);
             $table->integer('CoeffMatiere')->default(1);

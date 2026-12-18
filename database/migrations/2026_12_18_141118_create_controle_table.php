@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('controle', function (Blueprint $table) {
+        Schema::create('controle', function (Blueprint $table): void {
             $table->string('CodeExam', 50);
             $table->integer('NumEtu');
             $table->decimal('Note', 5, 2)->nullable();

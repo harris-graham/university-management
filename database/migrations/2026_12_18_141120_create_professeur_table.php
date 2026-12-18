@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('professeur', function (Blueprint $table) {
+        Schema::create('professeur', function (Blueprint $table): void {
             $table->integer('IdProf', true);
             $table->string('NomProf', 50);
             $table->string('PrenomProf', 60);

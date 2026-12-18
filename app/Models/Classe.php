@@ -23,7 +23,7 @@ class Classe extends Model
      * Composite primary key (CodeNiveau, CodeMention): query it with
      * {@see self::scopeForClasse()}, not find().
      */
-    protected $primaryKey = null;
+    protected $primaryKey;
 
     public $incrementing = false;
 
@@ -33,7 +33,7 @@ class Classe extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeForClasse(Builder $query, string $codeNiveau, string $codeMention): Builder
+    protected function scopeForClasse(Builder $query, string $codeNiveau, string $codeMention): Builder
     {
         return $query->where('CodeNiveau', $codeNiveau)->where('CodeMention', $codeMention);
     }

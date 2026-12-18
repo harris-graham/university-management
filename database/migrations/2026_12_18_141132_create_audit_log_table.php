@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('audit_log', function (Blueprint $table) {
+        Schema::create('audit_log', function (Blueprint $table): void {
             $table->integer('IdLog', true);
             $table->integer('IdUGU')->nullable();
             $table->string('Action', 50);

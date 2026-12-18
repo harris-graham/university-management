@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('niveau', function (Blueprint $table) {
+        Schema::create('niveau', function (Blueprint $table): void {
             $table->integer('NumNiveau')->primary();
             $table->string('CodeNiveau', 5)->unique('uk_code_niveau');
             $table->string('NomNiveau', 50);

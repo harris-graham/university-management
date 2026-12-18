@@ -19,10 +19,9 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
-        Utilisateur::factory()->create([
-            'NomCGU' => 'admin',
-            'Email' => 'admin@example.com',
-        ]);
+        Utilisateur::factory()->scolarite()->create(['NomCGU' => 'scolarite', 'Email' => 'scolarite@example.com']);
+        Utilisateur::factory()->respMention('IG')->create(['NomCGU' => 'respmention', 'Email' => 'respmention@example.com']);
+        Utilisateur::factory()->secretaire()->create(['NomCGU' => 'secretaire', 'Email' => 'secretaire@example.com']);
 
         $classe = Classe::query()->forClasse('L1', 'IG')->firstOrFail();
 

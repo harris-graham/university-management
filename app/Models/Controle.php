@@ -22,7 +22,7 @@ class Controle extends Model
      * Composite primary key (CodeExam, NumEtu): update or delete through
      * a query on both columns, not through the model instance.
      */
-    protected $primaryKey = null;
+    protected $primaryKey;
 
     public $incrementing = false;
 

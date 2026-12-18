@@ -21,7 +21,7 @@ class Enseigner extends Model
     /**
      * Composite primary key (IdProf, CodeMatiere, AnneeUniv).
      */
-    protected $primaryKey = null;
+    protected $primaryKey;
 
     public $incrementing = false;
 

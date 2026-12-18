@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('notification', function (Blueprint $table) {
+        Schema::create('notification', function (Blueprint $table): void {
             $table->integer('IdNotif', true);
             $table->integer('IdUGU');
             $table->string('Message', 255);
