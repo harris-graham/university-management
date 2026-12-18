@@ -19,6 +19,14 @@ final class EtudiantPolicy
         return true;
     }
 
+    /**
+     * Listing a whole class: a Responsable de mention only sees their own mention.
+     */
+    public function viewClass(Utilisateur $user, string $codeMention): bool
+    {
+        return $user->managesMention($codeMention);
+    }
+
     public function view(Utilisateur $user, Etudiant $etudiant): bool
     {
         return $user->managesMention($etudiant->CodeMention);

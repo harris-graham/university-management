@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Database\Factories\EtudiantFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,6 +14,22 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $NumEtu
+ * @property string $NomEtu
+ * @property string $PrenomEtu
+ * @property Carbon|null $DateNaiss
+ * @property string|null $CinEtu
+ * @property string $SexeEtu
+ * @property string $NationEtu
+ * @property string|null $TelEtu
+ * @property string|null $AdresseEtu
+ * @property string|null $EmailEtu
+ * @property Carbon|null $DateInscr
+ * @property string|null $AnneeUniv
+ * @property string $CodeNiveau
+ * @property string $CodeMention
+ */
 #[Fillable(['NomEtu', 'PrenomEtu', 'DateNaiss', 'CinEtu', 'SexeEtu', 'NationEtu', 'TelEtu', 'AdresseEtu', 'EmailEtu', 'DateInscr', 'AnneeUniv', 'CodeNiveau', 'CodeMention'])]
 class Etudiant extends Model
 {
