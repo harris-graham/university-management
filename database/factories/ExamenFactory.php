@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Models\AnneeUniv;
 use App\Models\Examen;
 use App\Models\Matiere;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -28,6 +29,7 @@ class ExamenFactory extends Factory
             'CodeMention' => $matiere->CodeMention,
             'CodeMatiere' => $matiere->CodeMatiere,
             'DateExam' => fake()->dateTimeBetween('-6 months', '+6 months')->format('Y-m-d'),
+            'AnneeUniv' => AnneeUniv::query()->orderByDesc('AnneeUniv')->firstOr(fn (): AnneeUniv => AnneeUniv::factory()->create())->AnneeUniv,
         ];
     }
 }

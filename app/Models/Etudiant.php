@@ -11,12 +11,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable(['NomEtu', 'PrenomEtu', 'DateNaiss', 'CinEtu', 'SexeEtu', 'NationEtu', 'TelEtu', 'AdresseEtu', 'EmailEtu', 'DateInscr', 'AnneeUniv', 'CodeNiveau', 'CodeMention'])]
 class Etudiant extends Model
 {
     /** @use HasFactory<EtudiantFactory> */
     use HasFactory;
+
+    use SoftDeletes;
 
     protected $table = 'etudiant';
 

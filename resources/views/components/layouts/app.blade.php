@@ -11,6 +11,10 @@
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
             <a href="{{ route('dashboard') }}" class="text-lg font-semibold">{{ __('app.name') }}</a>
             <nav class="flex items-center gap-4 text-sm">
+                <a href="{{ route('classes.index') }}" class="hover:underline">{{ __('classes.title') }}</a>
+                @can('create', \App\Models\AnneeUniv::class)
+                    <a href="{{ route('years.create') }}" class="hover:underline">{{ __('years.title') }}</a>
+                @endcan
                 <a href="{{ route('profile') }}" class="hover:underline">
                     {{ auth()->user()->NomCGU }}
                     <span class="opacity-75">({{ auth()->user()->role()->label() }})</span>

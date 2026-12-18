@@ -76,7 +76,7 @@ it('hides the password hash when a user is serialised', function (): void {
 it('deletes controles when a student is removed', function (): void {
     $controle = Controle::factory()->create();
 
-    Etudiant::query()->whereKey($controle->NumEtu)->delete();
+    Etudiant::query()->whereKey($controle->NumEtu)->forceDelete();
 
     expect(Controle::query()->where('NumEtu', $controle->NumEtu)->exists())->toBeFalse();
 });

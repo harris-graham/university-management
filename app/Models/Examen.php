@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['CodeExam', 'CodeNiveau', 'CodeMention', 'CodeMatiere', 'DateExam'])]
+#[Fillable(['CodeExam', 'CodeNiveau', 'CodeMention', 'CodeMatiere', 'DateExam', 'AnneeUniv'])]
 class Examen extends Model
 {
     /** @use HasFactory<ExamenFactory> */
@@ -69,6 +69,14 @@ class Examen extends Model
     public function mention(): BelongsTo
     {
         return $this->belongsTo(Mention::class, 'CodeMention', 'CodeMention');
+    }
+
+    /**
+     * @return BelongsTo<AnneeUniv, $this>
+     */
+    public function anneeUniv(): BelongsTo
+    {
+        return $this->belongsTo(AnneeUniv::class, 'AnneeUniv', 'AnneeUniv');
     }
 
     /**
