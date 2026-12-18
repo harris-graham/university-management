@@ -9,6 +9,7 @@ use App\Livewire\Academic\SubjectIndex;
 use App\Livewire\Assessment\ExamIndex;
 use App\Livewire\Assessment\GradeSheet;
 use App\Livewire\Auth\Login;
+use App\Livewire\Dashboard;
 use App\Livewire\Enrollment\EditStudentForm;
 use App\Livewire\Enrollment\EnrollStudentForm;
 use App\Livewire\Enrollment\ReEnrollStudentForm;
@@ -24,7 +25,7 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware('auth')->group(function (): void {
     Route::redirect('/', '/tableau-de-bord');
-    Route::view('/tableau-de-bord', 'dashboard')->name('dashboard');
+    Route::livewire('/tableau-de-bord', Dashboard::class)->name('dashboard');
     Route::livewire('/profil', EditProfile::class)->name('profile');
     Route::post('/deconnexion', LogoutController::class)->name('logout');
 
