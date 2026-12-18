@@ -11,4 +11,5 @@ return [
     'students' => 'Étudiants',
     'subjects' => 'Matières',
     'exams' => 'Examens',
+    'results' => 'Résultats',
 ];
