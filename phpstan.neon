@@ -1,0 +1,16 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/pestphp/pest/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - app
+        - database
+        - routes
+        - tests
+    excludePaths:
+        # Pest's arch() DSL is built on dynamic proxies PHPStan cannot type.
+        # These files hold only declarative architecture rules, no logic.
+        - tests/Arch
+    treatPhpDocTypesAsCertain: false

@@ -1,0 +1,11 @@
+<?php
+  session_start();
+  unset($_SESSION['IdUGU']);
+  unset($_SESSION['NomCGU']);
+  unset($_SESSION['MdpCGU']);
+  unset($_SESSION['RoleUGU']);
+  unset($_SESSION['AbrRole']);
+?>
+<script>
+  window.location="connexion.php";
+</script>

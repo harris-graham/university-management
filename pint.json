@@ -1,0 +1,7 @@
+{
+    "preset": "laravel",
+    "exclude": ["legacy"],
+    "rules": {
+        "declare_strict_types": true
+    }
+}
