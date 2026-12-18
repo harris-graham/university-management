@@ -6,6 +6,8 @@ use App\Http\Controllers\LogoutController;
 use App\Livewire\Academic\ClassList;
 use App\Livewire\Academic\OpenYearForm;
 use App\Livewire\Academic\SubjectIndex;
+use App\Livewire\Assessment\ExamIndex;
+use App\Livewire\Assessment\GradeSheet;
 use App\Livewire\Auth\Login;
 use App\Livewire\Enrollment\EditStudentForm;
 use App\Livewire\Enrollment\EnrollStudentForm;
@@ -29,6 +31,8 @@ Route::middleware('auth')->group(function (): void {
     Route::livewire('/annees/nouvelle', OpenYearForm::class)->name('years.create');
 
     Route::livewire('/classes/{niveau}/{mention}/etudiants', StudentIndex::class)->name('students.index');
+    Route::livewire('/classes/{niveau}/{mention}/examens', ExamIndex::class)->name('exams.index');
+    Route::livewire('/examens/{exam}/notes', GradeSheet::class)->name('grades.index');
     Route::livewire('/etudiants/inscription', EnrollStudentForm::class)->name('students.enroll');
     Route::livewire('/etudiants/{student}/modifier', EditStudentForm::class)->name('students.edit');
     Route::livewire('/etudiants/{student}/reinscription', ReEnrollStudentForm::class)->name('students.reenroll');

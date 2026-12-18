@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Database\Factories\ExamenFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,6 +13,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property string $CodeExam
+ * @property string $CodeNiveau
+ * @property string $CodeMention
+ * @property string $CodeMatiere
+ * @property Carbon $DateExam
+ * @property string|null $AnneeUniv
+ */
 #[Fillable(['CodeExam', 'CodeNiveau', 'CodeMention', 'CodeMatiere', 'DateExam', 'AnneeUniv'])]
 class Examen extends Model
 {

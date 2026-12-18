@@ -27,6 +27,8 @@
                         <td class="space-x-3 px-4 py-2 text-right">
                             <a href="{{ route('students.index', ['niveau' => $class->codeNiveau, 'mention' => $class->codeMention]) }}"
                                class="text-indigo-700 hover:underline">{{ __('classes.students') }}</a>
+                            <a href="{{ route('exams.index', ['niveau' => $class->codeNiveau, 'mention' => $class->codeMention]) }}"
+                               class="text-indigo-700 hover:underline">{{ __('classes.exams') }}</a>
                             <a href="{{ route('subjects.index', ['niveau' => $class->codeNiveau, 'mention' => $class->codeMention]) }}"
                                class="text-indigo-700 hover:underline">{{ __('classes.subjects') }}</a>
                         </td>

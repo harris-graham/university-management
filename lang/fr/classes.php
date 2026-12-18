@@ -10,4 +10,5 @@ return [
     'mention' => 'Mention',
     'students' => 'Étudiants',
     'subjects' => 'Matières',
+    'exams' => 'Examens',
 ];
